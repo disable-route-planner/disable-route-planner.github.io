@@ -650,17 +650,14 @@ const NARROWEST={a:1.4,b:0.85};
 const fits=m=>m>=state.width/100+0.15;
 function options(){
   const av=state.avoid, steepBad=!!av.steep&&5>state.slope, kerbOk=state.kerb>=5, crowd=!!av.crowd;
-  const bFits=fits(NARROWEST.b), bTight=bFits&&!!av.narrow;
-  // demo data: broken paving on Poland St (route A), 3% sideways slope on Noel St (route B)
+  const bFits=fits(NARROWEST.b);
   const a={id:'a',len:plen(R.a),via:'Oxford St · Poland St',p:crowd?68:94,
      facts:[['slope','2%','n'],['crowd',crowd?'Busy 430 m':'Busy now',crowd?'bad':'warn'],['dropk','Kerbs dropped','ok']]};
-  if(av.rough)a.facts.push(['rough','Broken paving 20 m','warn']);
   const b={id:'b',len:plen(R.b),via:'Hollen St · Noel St',
      p:Math.max(12,90-8-(kerbOk?6:46)-(steepBad?24:0)-(bFits?0:30)-(crowd?6:0)),
      facts:[['slope',steepBad?`5% · max ${state.slope}%`:'5%',steepBad?'bad':'n'],
-            ['narrow',bFits?`${Math.round(NARROWEST.b*100)} cm min`:`${Math.round(NARROWEST.b*100)} cm · ${state.mode==='wheelchair'?'chair':'yours'} ${state.width}`,bFits?(bTight?'warn':'n'):'bad'],
+            ['narrow',bFits?`${Math.round(NARROWEST.b*100)} cm min`:`${Math.round(NARROWEST.b*100)} cm · ${state.mode==='wheelchair'?'chair':'yours'} ${state.width}`,bFits?'n':'bad'],
             ['kerb',kerbOk?'5 cm kerb':`5 cm kerb · max ${fmt(state.kerb)}`,kerbOk?'warn':'bad']]};
-  if(av.xslope)b.facts.push(['xslope','3% sideways','warn']);
   b.facts.push(['unk','60 m unknown','unk']);
   return [a,b];
 }
